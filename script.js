@@ -1,36 +1,31 @@
 (function () {
   "use strict";
 
-  /* ---------- Mobile nav ---------- */
-  var navToggle = document.getElementById("navToggle");
-  var navLinks = document.getElementById("navLinks");
-  navToggle.addEventListener("click", function () {
-    var open = navLinks.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  Array.prototype.forEach.call(navLinks.querySelectorAll("a"), function (a) {
-    a.addEventListener("click", function () {
-      navLinks.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
-  });
+  /* ---------- Drawer nav ---------- */
+  var drawer = document.getElementById("drawer");
+  var overlay = document.getElementById("drawerOverlay");
+  var openBtn = document.getElementById("drawerOpen");
+  var closeBtn = document.getElementById("drawerClose");
 
-  /* Active link highlight on scroll */
-  var sections = ["home", "program", "about", "pricing", "booking", "inquire"];
-  var navLinkEls = document.querySelectorAll(".nav-link");
-  function updateActiveLink() {
-    var pos = window.scrollY + 120;
-    var current = sections[0];
-    sections.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el && el.offsetTop <= pos) current = id;
-    });
-    navLinkEls.forEach(function (a) {
-      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
-    });
+  function openDrawer() {
+    drawer.classList.add("open");
+    overlay.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    openBtn.setAttribute("aria-expanded", "true");
   }
-  window.addEventListener("scroll", updateActiveLink, { passive: true });
-  updateActiveLink();
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    overlay.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    openBtn.setAttribute("aria-expanded", "false");
+  }
+  openBtn.addEventListener("click", openDrawer);
+  closeBtn.addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".drawer-link"), function (a) {
+    a.addEventListener("click", closeDrawer);
+  });
 
   /* ---------- Toast ---------- */
   var toastEl = document.getElementById("toast");
@@ -42,32 +37,24 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3800);
   }
 
-  /* ---------- Booking data model ---------- */
-  var DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  var OPEN_START_MIN = 9 * 60;   // 9:00am
-  var OPEN_END_MIN = 17 * 60 + 30; // last start 5:30pm
-  var STORAGE_KEY = "petitParleurBookings";
+  /* ---------- Shared date/slot helpers ---------- */
+  var OPEN_START_MIN = 9 * 60;
+  var OPEN_END_MIN = 17 * 60 + 30;
+  var STORAGE_KEY = "petitParleurBookingsV2";
 
   function loadBooked() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    } catch (e) { return {}; }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
   }
   function saveBooked(data) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
   }
-  var bookedSlots = loadBooked(); // { "YYYY-MM-DD": [ "09:00", "09:30", ... booked start-times ] }
+  var userHeld = loadBooked(); // { "YYYY-MM-DD": [ startMin, ... ] } slots this visitor has requested (pending)
 
-  // Deterministic pseudo-random "already booked" seed slots so the calendar feels alive
   function seedRandom(seedStr) {
     var h = 0;
     for (var i = 0; i < seedStr.length; i++) { h = (h * 31 + seedStr.charCodeAt(i)) >>> 0; }
-    return function () {
-      h = (h * 1664525 + 1013904223) >>> 0;
-      return h / 4294967296;
-    };
+    return function () { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
   }
-
   function fmtDateKey(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
@@ -77,67 +64,108 @@
     var h12 = h % 12 === 0 ? 12 : h % 12;
     return h12 + (m === 0 ? "" : ":" + String(m).padStart(2, "0")) + " " + ampm;
   }
-
+  // status: 'available' | 'pending' | 'confirmed'
   function getDaySlots(dateKey) {
-    // returns array of { start: minutes, label, seedBooked: bool }
     var rand = seedRandom(dateKey);
     var slots = [];
     for (var t = OPEN_START_MIN; t <= OPEN_END_MIN; t += 30) {
-      var seedBooked = rand() < 0.28; // ~28% pre-booked, for realism
-      slots.push({ start: t, label: minutesToLabel(t), seedBooked: seedBooked });
+      var r = rand();
+      var status = "available";
+      if (r < 0.2) status = "confirmed";
+      else if (r < 0.3) status = "pending";
+      slots.push({ start: t, label: minutesToLabel(t), status: status });
     }
     return slots;
   }
-
-  function isSlotRangeFree(dateKey, startMin, durationMin) {
+  function dayHasAvailability(dateKey) {
+    return getDaySlots(dateKey).some(function (s) { return s.status === "available"; });
+  }
+  function isRangeAvailable(dateKey, startMin, durationMin) {
     var slots = getDaySlots(dateKey);
-    var userBooked = bookedSlots[dateKey] || [];
-    var neededStarts = [];
-    for (var t = startMin; t < startMin + durationMin; t += 30) neededStarts.push(t);
-    return neededStarts.every(function (t) {
-      var slotDef = slots.find(function (s) { return s.start === t; });
-      if (!slotDef) return false; // outside open hours
-      if (slotDef.seedBooked) return false;
-      if (userBooked.indexOf(t) !== -1) return false;
-      return true;
-    });
+    var held = userHeld[dateKey] || [];
+    for (var t = startMin; t < startMin + durationMin; t += 30) {
+      var def = slots.find(function (s) { return s.start === t; });
+      if (!def || def.status !== "available") return false;
+      if (held.indexOf(t) !== -1) return false;
+    }
+    return true;
+  }
+  function holdRange(dateKey, startMin, durationMin) {
+    if (!userHeld[dateKey]) userHeld[dateKey] = [];
+    for (var t = startMin; t < startMin + durationMin; t += 30) userHeld[dateKey].push(t);
+    saveBooked(userHeld);
   }
 
-  function markRangeBooked(dateKey, startMin, durationMin) {
-    if (!bookedSlots[dateKey]) bookedSlots[dateKey] = [];
-    for (var t = startMin; t < startMin + durationMin; t += 30) bookedSlots[dateKey].push(t);
-    saveBooked(bookedSlots);
-  }
-
-  /* ---------- Build date scroller (next 14 days) ---------- */
-  var dateScroller = document.getElementById("dateScroller");
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
-  var dateButtons = [];
+  /* ---------- Monthly calendar ---------- */
+  var DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var viewYear = today.getFullYear();
+  var viewMonth = today.getMonth();
   var selectedDateKey = null;
 
-  for (var i = 0; i < 14; i++) {
-    var d = new Date(today);
-    d.setDate(d.getDate() + i);
-    var isSunday = d.getDay() === 0;
-    var key = fmtDateKey(d);
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "date-pill" + (isSunday ? " closed" : "");
-    btn.setAttribute("role", "option");
-    btn.disabled = isSunday;
-    btn.innerHTML = '<span class="dow">' + DAY_NAMES[d.getDay()] + '</span><span class="num">' + d.getDate() + '</span>';
-    btn.addEventListener("click", function (dateKey, el) {
-      return function () {
-        selectedDateKey = dateKey;
-        dateButtons.forEach(function (b) { b.el.classList.remove("selected"); });
-        el.classList.add("selected");
-        renderSlots();
-      };
-    }(key, btn));
-    dateScroller.appendChild(btn);
-    dateButtons.push({ el: btn, key: key, isSunday: isSunday });
+  var calGrid = document.getElementById("calGrid");
+  var calMonthLabel = document.getElementById("calMonthLabel");
+  var calPrev = document.getElementById("calPrev");
+  var calNext = document.getElementById("calNext");
+
+  function renderCalendar() {
+    calGrid.innerHTML = "";
+    calMonthLabel.textContent = MONTH_NAMES[viewMonth] + " " + viewYear;
+
+    DOW.forEach(function (d) {
+      var el = document.createElement("div");
+      el.className = "cal-dow";
+      el.textContent = d;
+      calGrid.appendChild(el);
+    });
+
+    var firstOfMonth = new Date(viewYear, viewMonth, 1);
+    var startOffset = firstOfMonth.getDay();
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    for (var i = 0; i < startOffset; i++) {
+      var empty = document.createElement("div");
+      empty.className = "cal-day empty";
+      calGrid.appendChild(empty);
+    }
+
+    for (var day = 1; day <= daysInMonth; day++) {
+      var d = new Date(viewYear, viewMonth, day);
+      var key = fmtDateKey(d);
+      var isPast = d < today;
+      var isSunday = d.getDay() === 0;
+      var closed = isPast || isSunday;
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cal-day" + (closed ? " closed" : "") + (key === selectedDateKey ? " selected" : "");
+      btn.disabled = closed;
+
+      var numSpan = document.createElement("span");
+      numSpan.textContent = day;
+      btn.appendChild(numSpan);
+
+      if (!closed) {
+        var dot = document.createElement("span");
+        dot.className = "avail-dot";
+        dot.style.background = dayHasAvailability(key) ? "#3f8f5f" : "#d4577a";
+        btn.appendChild(dot);
+        btn.addEventListener("click", function (k) {
+          return function () { selectedDateKey = k; renderCalendar(); renderSlots(); };
+        }(key));
+      }
+      calGrid.appendChild(btn);
+    }
   }
+  calPrev.addEventListener("click", function () {
+    viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    renderCalendar();
+  });
+  calNext.addEventListener("click", function () {
+    viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendar();
+  });
 
   /* ---------- Duration selector ---------- */
   var durationRow = document.getElementById("durationRow");
@@ -163,20 +191,27 @@
     slotGrid.innerHTML = "";
     selectedStartMin = null;
     updateSummary();
-    if (!selectedDateKey) return;
+    if (!selectedDateKey) {
+      var msg = document.createElement("p");
+      msg.className = "slot-empty";
+      msg.textContent = "Pick a date on the calendar above to see times.";
+      slotGrid.appendChild(msg);
+      return;
+    }
     var slots = getDaySlots(selectedDateKey);
     var anyFree = false;
     slots.forEach(function (slot) {
-      // a slot is only offered as a *start* time if the full duration fits before closing
       if (slot.start + selectedDuration > OPEN_END_MIN + 30) return;
-      var free = isSlotRangeFree(selectedDateKey, slot.start, selectedDuration);
+      var free = isRangeAvailable(selectedDateKey, slot.start, selectedDuration);
       if (free) anyFree = true;
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "slot-btn";
       btn.textContent = slot.label;
+      var cls = "slot-btn";
+      if (slot.status === "pending") cls += " pending";
+      btn.className = cls;
       btn.disabled = !free;
-      btn.setAttribute("role", "option");
+      if (!free && slot.status !== "pending") btn.title = "Unavailable";
       if (free) {
         btn.addEventListener("click", function () {
           selectedStartMin = slot.start;
@@ -188,10 +223,10 @@
       slotGrid.appendChild(btn);
     });
     if (!anyFree) {
-      var msg = document.createElement("p");
-      msg.className = "slot-empty";
-      msg.textContent = "No " + durationLabels[selectedDuration] + " openings left on this date — try another date or a shorter duration.";
-      slotGrid.appendChild(msg);
+      var empty = document.createElement("p");
+      empty.className = "slot-empty";
+      empty.textContent = "No " + durationLabels[selectedDuration] + " openings left on this date — try another date or a shorter duration.";
+      slotGrid.appendChild(empty);
     }
   }
 
@@ -205,7 +240,7 @@
       document.getElementById("sumTotal").textContent = "$" + durationPrices[selectedDuration].toFixed(2) + " CAD";
       summaryBox.hidden = false;
       confirmBtn.disabled = false;
-      confirmBtn.textContent = "Confirm & book this session";
+      confirmBtn.textContent = "Submit booking request";
     } else {
       summaryBox.hidden = true;
       confirmBtn.disabled = true;
@@ -213,55 +248,57 @@
     }
   }
 
-  // auto-select first open day now that renderSlots/updateSummary exist
-  var firstOpen = dateButtons.find(function (b) { return !b.isSunday; });
-  if (firstOpen) { firstOpen.el.click(); }
+  renderCalendar();
+  renderSlots();
 
   /* ---------- Booking form submit ---------- */
   var bookingForm = document.getElementById("bookingForm");
   var myBookingsWrap = document.getElementById("myBookings");
   var myBookingsList = document.getElementById("myBookingsList");
-  var sessionBookings = [];
+  var sessionRequests = [];
 
   bookingForm.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!selectedDateKey || selectedStartMin === null) return;
-    var emailInput = document.getElementById("parentEmail");
-    if (!emailInput.value || !emailInput.checkValidity()) {
-      emailInput.focus();
-      showToast("Please enter a valid email to confirm your booking.");
-      return;
-    }
-    if (!isSlotRangeFree(selectedDateKey, selectedStartMin, selectedDuration)) {
+
+    var studentFirst = document.getElementById("studentFirst");
+    var parentName = document.getElementById("parentName");
+    var parentEmail = document.getElementById("parentEmail");
+
+    if (!studentFirst.value.trim()) { studentFirst.focus(); showToast("Please enter your student's first name."); return; }
+    if (!parentName.value.trim()) { parentName.focus(); showToast("Please enter your name."); return; }
+    if (!parentEmail.value || !parentEmail.checkValidity()) { parentEmail.focus(); showToast("Please enter a valid email."); return; }
+
+    if (!isRangeAvailable(selectedDateKey, selectedStartMin, selectedDuration)) {
       showToast("Sorry, that slot was just taken. Please pick another.");
       renderSlots();
       return;
     }
-    markRangeBooked(selectedDateKey, selectedStartMin, selectedDuration);
+    holdRange(selectedDateKey, selectedStartMin, selectedDuration);
 
     var d = new Date(selectedDateKey + "T00:00:00");
     var dateLabel = d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
     var whenLabel = dateLabel + ", " + minutesToLabel(selectedStartMin) + "–" + minutesToLabel(selectedStartMin + selectedDuration);
     var amountLabel = "$" + durationPrices[selectedDuration].toFixed(2) + " CAD";
 
-    sessionBookings.push({ when: whenLabel, amount: amountLabel, email: emailInput.value });
+    sessionRequests.push({ when: whenLabel, student: studentFirst.value.trim() });
     renderMyBookings();
-    openConfirmationModal(emailInput.value, whenLabel, durationLabels[selectedDuration], amountLabel);
+    openConfirmationModal(parentEmail.value, whenLabel, durationLabels[selectedDuration], amountLabel);
 
-    // reset selection so a parent can book another slot right away
     selectedStartMin = null;
+    renderCalendar();
     renderSlots();
     bookingForm.reset();
   });
 
   function renderMyBookings() {
-    if (!sessionBookings.length) { myBookingsWrap.hidden = true; return; }
+    if (!sessionRequests.length) { myBookingsWrap.hidden = true; return; }
     myBookingsWrap.hidden = false;
     myBookingsList.innerHTML = "";
-    sessionBookings.forEach(function (b) {
+    sessionRequests.forEach(function (b) {
       var chip = document.createElement("div");
       chip.className = "booking-chip";
-      chip.innerHTML = '<span class="who">' + b.when + '</span><span class="status">Confirmed</span>';
+      chip.innerHTML = '<span class="who">' + b.student + ' \u2014 ' + b.when + '</span><span class="status-pill pending">Pending review</span>';
       myBookingsList.appendChild(chip);
     });
   }
@@ -294,7 +331,7 @@
       showToast("Please fill in your name, email, and a short message.");
       return;
     }
-    showToast("Thanks, " + name.value.split(" ")[0] + "! Your message is on its way — expect a reply by email soon.");
+    showToast("Thanks, " + name.value.split(" ")[0] + "! Your message is on its way.");
     inquireForm.reset();
   });
 

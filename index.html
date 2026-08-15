@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Petit Parleur — French for curious kids</title>
-<meta name="description" content="French tutoring for children, taught through play. Book a free trial session online.">
+<meta name="description" content="French tutoring for children, taught through play. Explore the program, meet Mme Sarah, and book a session.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Karla:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,209 +15,326 @@
 
 <header class="site-header">
   <div class="container nav">
+    <button class="nav-toggle" id="drawerOpen" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      Menu
+    </button>
     <a class="logo" href="#home">
       <span class="logo-mark" aria-hidden="true">p</span>
       Petit Parleur
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-    </button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#program" class="nav-link">The program</a></li>
-      <li><a href="#about" class="nav-link">About me</a></li>
-      <li><a href="#pricing" class="nav-link">Pricing</a></li>
-      <li><a href="#booking" class="nav-link">Book a session</a></li>
-      <li><a href="#inquire" class="nav-link">Inquire</a></li>
-      <li class="nav-cta"><a href="#booking" class="btn btn-primary">Book now</a></li>
-    </ul>
+    <a href="#booking" class="btn btn-primary nav-cta">Book now</a>
   </div>
 </header>
 
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <a class="logo" href="#home">
+      <span class="logo-mark" aria-hidden="true">p</span>
+      Petit Parleur
+    </a>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#home" class="drawer-link">🌸 Home</a></li>
+      <li>
+        <details>
+          <summary>🩵 About Petit Parleur <i class="chev" aria-hidden="true">›</i></summary>
+          <ul class="sub-list">
+            <li><a href="#about-program" class="drawer-link">About the Program</a></li>
+            <li><a href="#meet-sarah" class="drawer-link">Meet Mme Sarah</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>🧈 Our Approach <i class="chev" aria-hidden="true">›</i></summary>
+          <ul class="sub-list">
+            <li><a href="#pedagogy" class="drawer-link">Pedagogy &amp; Methodology</a></li>
+            <li><a href="#curriculum" class="drawer-link">Curriculum</a></li>
+            <li><a href="#play-explore-live" class="drawer-link">Play • Explore • Live</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a href="#tuition" class="drawer-link">📚 Tuition &amp; Payment</a></li>
+      <li><a href="#booking" class="drawer-link">📅 Book a Session</a></li>
+      <li><a href="#inquire" class="drawer-link">💌 Inquire</a></li>
+      <li><a href="#qa" class="drawer-link">❓ Q&amp;A</a></li>
+      <li><a href="#new-here" class="drawer-link">🌷 New Here?</a></li>
+      <li><a href="#reviews" class="drawer-link">⭐ Reviews <span class="badge-soon">Coming soon</span></a></li>
+    </ul>
+  </nav>
+  <a href="#booking" class="btn btn-primary btn-block drawer-cta drawer-link">Book a free intro session</a>
+</aside>
+
 <main id="main">
 
-  <!-- HOME / HERO -->
+  <!-- HOME -->
   <section id="home" class="hero">
     <div class="hero-blob blob-1" aria-hidden="true"></div>
     <div class="hero-blob blob-2" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-content">
         <span class="eyebrow">Bonjour, and welcome</span>
-        <h1>Where French learning comes to life, one <span>playful</span> lesson at a time</h1>
-        <p class="hero-lede">Private French tutoring for kids, taught through games, stories, and conversation — at a pace built around your child, not a textbook. No prior French needed.</p>
+        <h1>Where French learning comes to life</h1>
+        <p class="hero-lede">French tutoring designed around curiosity, confidence, and the individual learner.</p>
         <div class="hero-actions">
-          <a href="#booking" class="btn btn-primary">Book a free trial</a>
-          <a href="#program" class="btn btn-secondary">See how it works</a>
+          <a href="#booking" class="btn btn-primary">Book a free intro session</a>
+          <a href="#pedagogy" class="btn btn-secondary">Learn about our approach</a>
         </div>
         <div class="hero-tags">
-          <span class="tag">🎈 Ages 4–12</span>
-          <span class="tag">🗓️ Self-paced</span>
-          <span class="tag">💛 $35/hr</span>
+          <span class="tag">🌱 Beginner-friendly</span>
+          <span class="tag">🎨 Personalized lessons</span>
+          <span class="tag">🧩 Montessori-inspired</span>
+          <span class="tag">🎈 All ages welcome</span>
         </div>
       </div>
       <div class="hero-card">
         <span class="script">Apprendre avec joie</span>
         <p style="margin:6px 0 0;color:var(--ink-soft);font-size:0.95rem;">Learn with joy. Every lesson is built around what your child needs.</p>
         <ul>
-          <li><span class="dot" style="background:var(--pink-deep)"></span>Free 20–30 min trial &amp; French-level check</li>
+          <li><span class="dot" style="background:var(--pink-deep)"></span>Free 20–30 min intro session</li>
           <li><span class="dot" style="background:var(--blue-deep)"></span>Montessori-inspired, no rigid curriculum</li>
-          <li><span class="dot" style="background:var(--butter-deep)"></span>Cue-card decks instead of homework</li>
-          <li><span class="dot" style="background:var(--pink-deep)"></span>Book online, pay by e-transfer</li>
+          <li><span class="dot" style="background:var(--butter-deep)"></span>Personalized review materials, not homework</li>
+          <li><span class="dot" style="background:var(--pink-deep)"></span>Request a slot, pay by e-transfer once confirmed</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <div class="scallop" aria-hidden="true">
-    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg>
-  </div>
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
 
-  <!-- ABOUT THE PROGRAM -->
-  <section id="program">
+  <section>
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">The program</span>
-        <h2>Where French learning comes to life</h2>
-        <p>Our goal is simple: help children fall in love with learning French. Lessons immerse kids in a French-speaking world through games, puzzles, and hands-on conversation — inspired by Montessori principles, and built around your child instead of a fixed curriculum.</p>
+        <span class="eyebrow">A quick introduction</span>
+        <h2>French should be more than a subject</h2>
+        <p>French should be something children feel excited to use, explore, and enjoy. Petit Parleur provides personalized French tutoring through play, conversation, exploration, and meaningful learning experiences. <a href="#pedagogy">Discover our approach →</a></p>
       </div>
-
-      <div class="pillars">
-        <div class="pillar"><span class="num">1</span><h3>Play first</h3><p>Games, puzzles, and guided play build real interest in French while growing vocabulary, speaking, and comprehension.</p></div>
-        <div class="pillar"><span class="num">2</span><h3>Self-paced</h3><p>No one-size-fits-all curriculum. Lessons evolve with your child — more time where it's needed, more challenge when they're ready.</p></div>
-        <div class="pillar"><span class="num">3</span><h3>No homework</h3><p>Instead of assignments, students may take home a personalized cue-card deck to revisit what they've learned.</p></div>
-        <div class="pillar"><span class="num">4</span><h3>Real fluency</h3><p>From first words to confident conversation — for immersion classrooms, travel, or everyday life in French.</p></div>
-      </div>
-
-      <div class="bubble-row">
-        <div class="bubble">
-          <h3>Learning through play &amp; curiosity</h3>
-          <p>Play sits at the heart of every lesson. We want children to see French as something to explore and enjoy, not just a subject to study. Through interactive activities and guided play, students build vocabulary, comprehension, speaking, writing, and communication skills while asking questions and making their own connections.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon-dot" style="background:var(--pink)">🌸</div>
+          <h3>Learn through play</h3>
+          <p style="color:var(--ink-soft);font-size:0.92rem;">Interactive games, activities, conversations, and hands-on learning make French engaging and memorable.</p>
         </div>
-        <div class="bubble">
-          <h3>No one-size-fits-all curriculum</h3>
-          <p>Every lesson is different, because every learner is different. If a concept needs more practice, we stay with it; if a child is ready to move on, we build from what they already know. Parents are always welcome to flag an area — vocabulary, grammar, speaking, or school prep — they'd like more focus on.</p>
+        <div class="feature-card">
+          <div class="icon-dot" style="background:var(--blue)">🩵</div>
+          <h3>Learn your way</h3>
+          <p style="color:var(--ink-soft);font-size:0.92rem;">Every lesson is adapted to the student's strengths, interests, goals, and pace.</p>
         </div>
-        <div class="bubble">
-          <h3>Learning beyond the lesson</h3>
-          <p>Because the approach is self-paced, we don't assign traditional homework. Students may take home a personalized cue-card deck instead — a light form of scaffolding that frees up lesson time for real conversation, questions, and applying what they've learned.</p>
-        </div>
-        <div class="bubble">
-          <h3>From first words to French fluency</h3>
-          <p>Our goal is to support every learner's journey from little or no French to confident, capable communication — ready for an immersion classroom, a conversation, or life in a francophone environment. Most of all, we want kids to leave every lesson proud of what they've learned.</p>
+        <div class="feature-card">
+          <div class="icon-dot" style="background:var(--butter)">🧈</div>
+          <h3>Build lasting confidence</h3>
+          <p style="color:var(--ink-soft);font-size:0.92rem;">We focus not only on what students know, but on helping them feel confident using French.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="scallop" aria-hidden="true">
-    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#cae6f6" opacity="0.4"></path></svg>
-  </div>
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#cae6f6" opacity="0.4"></path></svg></div>
 
-  <!-- ABOUT ME -->
-  <section id="about" style="background:linear-gradient(180deg,rgba(202,230,246,0.35),transparent 60%)">
+  <!-- ABOUT THE PROGRAM -->
+  <section id="about-program">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Who's teaching</span>
-        <h2>About me</h2>
+        <span class="eyebrow">About the program</span>
+        <h2>Where French learning comes to life</h2>
+        <p>Our goal is simple: to help children fall in love with learning French. At Petit Parleur, learning is built around curiosity, confidence, and active participation — students are encouraged to <em>use</em> French rather than simply memorize it.</p>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble">
+          <h3>What lessons may include</h3>
+          <p>Games, conversation, storytelling, puzzles, movement, hands-on activities, visual materials, and personalized review materials — mixed and matched to what each student responds to.</p>
+        </div>
+        <div class="bubble">
+          <h3>What we're building toward</h3>
+          <p>Speaking, listening, reading, writing, pronunciation, communication, and confidence — the whole picture of using a language, not just passing a vocabulary quiz.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:36px;">
+        <a href="#booking" class="btn btn-primary">Book a free intro session</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
+
+  <!-- MEET MME SARAH -->
+  <section id="meet-sarah" style="background:linear-gradient(180deg,rgba(202,230,246,0.35),transparent 60%)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Founder • French tutor • Future educator</span>
+        <h2>Meet Mme Sarah</h2>
       </div>
       <div class="about-grid">
         <div class="about-portrait" aria-hidden="true">MS</div>
         <div>
-          <p style="font-family:var(--font-display);font-size:1.3rem;">I'm Mme Sarah, the founder of Petit Parleur.</p>
-          <p>I've been learning and living in French since I was five years old, and it's shaped nearly everything about how I see the world. I believe language is one of the most generous gifts you can give a child — it opens doors to whole new ways of thinking and connecting.</p>
-          <blockquote class="about-quote">"I wanted other kids to have the same doors opened for them that French opened for me."</blockquote>
-          <p>While training to become a teacher and working for years in schools and tutoring programs, I noticed something: fewer children were learning French, and many who did lost it soon after leaving the classroom, without anywhere to actually use it. That felt like such a loss for something that had given me so much.</p>
-          <p>So I started Petit Parleur — a French tutoring program built to help kids not just learn the language, but genuinely love it, and keep it.</p>
-          <a href="#booking" class="btn btn-primary">Meet in a free trial session</a>
+          <blockquote class="about-quote">"French has been part of my life since I was five years old."</blockquote>
+          <p>Today, as an Education student and future teacher, I created Petit Parleur to help children experience French as more than something they study in school — but as a language they can enjoy, explore, and carry with them throughout their lives.</p>
+          <a href="#pedagogy" class="btn btn-primary">Meet Mme Sarah →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="scallop" aria-hidden="true">
-    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg>
-  </div>
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
 
-  <!-- PRICING -->
-  <section id="pricing">
+  <!-- PEDAGOGY & METHODOLOGY -->
+  <section id="pedagogy">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Tuition</span>
-        <h2>Simple, accessible pricing</h2>
-        <p>The goal is to keep French as accessible as possible. No packages to decode — just an hourly rate and a free trial to start.</p>
+        <span class="eyebrow">Our approach</span>
+        <h2>Learning with purpose, curiosity &amp; play</h2>
+        <p>Petit Parleur's teaching approach is centered around personalized, play-based, Montessori-inspired education. Lessons draw from Montessori principles, neuroscience, play-based learning, and applicable, fun-based education to keep students engaged, curious, and motivated.</p>
       </div>
 
-      <div class="trial-banner">
-        <span class="icon" aria-hidden="true">✨</span>
-        <div>
-          <h3>Start with a free trial</h3>
-          <p>Every family starts with a free 20–30 minute trial — a relaxed meet-and-greet where we also get a sense of your child's current French level. Beginner French is always welcome; no prior knowledge is ever needed.</p>
+      <h3 style="text-align:center;margin-bottom:22px;">Play • Explore • Live</h3>
+      <div class="bubble-row" style="margin-bottom:48px;">
+        <div class="bubble">
+          <h3>🌸 Play</h3>
+          <p>Learning should feel engaging and enjoyable. Games, activities, movement, conversation, and hands-on experiences let students practise French in a way that feels natural.</p>
         </div>
+        <div class="bubble">
+          <h3>🩵 Explore</h3>
+          <p>Students are encouraged to ask questions, experiment with language, make mistakes, and discover new concepts rather than simply being given the answer.</p>
+        </div>
+      </div>
+      <div class="bubble" style="max-width:640px;margin:0 auto 48px;">
+        <h3>🧈 Live</h3>
+        <p>French should extend beyond a worksheet. Students apply what they learn to conversations, games, everyday situations, and meaningful experiences.</p>
+      </div>
+
+      <h3 style="text-align:center;margin-bottom:22px;">Our key methodologies</h3>
+      <div class="method-grid">
+        <div class="method-card"><span class="emoji">🌱</span><h4>Montessori-inspired</h4><p>Independence, curiosity, choice, self-directed learning, and respect for each learner's pace.</p></div>
+        <div class="method-card"><span class="emoji">🎲</span><h4>Play-based learning</h4><p>Games and interactive activities help students practise and apply French while staying engaged.</p></div>
+        <div class="method-card"><span class="emoji">🧠</span><h4>Neuroscience-informed</h4><p>A variety of materials, visuals, and conversations help connect new information to existing knowledge.</p></div>
+        <div class="method-card"><span class="emoji">🎨</span><h4>Fun-based education</h4><p>Learning should be something students look forward to, not dread.</p></div>
+        <div class="method-card"><span class="emoji">🌎</span><h4>Applicable education</h4><p>Students use what they learn rather than memorizing it for a worksheet or test.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#fbe6a2" opacity="0.4"></path></svg></div>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum" style="background:linear-gradient(180deg,rgba(251,230,162,0.2),transparent 55%)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Curriculum</span>
+        <h2>Your child's learning journey is their own</h2>
+        <p>There is no one-size-fits-all curriculum. Every student receives a personalized learning plan, and it evolves as they progress — there's no strict set of materials everyone completes in exactly the same order.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="num">•</span><h3>Current level &amp; age</h3><p>Where the student is starting from, and what fits their stage.</p></div>
+        <div class="pillar"><span class="num">•</span><h3>Goals &amp; interests</h3><p>What the family wants to work toward, and what the student enjoys.</p></div>
+        <div class="pillar"><span class="num">•</span><h3>Strengths &amp; growth areas</h3><p>What to lean on, and what needs more time.</p></div>
+        <div class="pillar"><span class="num">•</span><h3>Pace</h3><p>How quickly (or slowly) a student is ready to move.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
+
+  <!-- PLAY EXPLORE LIVE / LEARNING CYCLE -->
+  <section id="play-explore-live">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How learning works</span>
+        <h2>A simple learning cycle</h2>
+      </div>
+      <div class="cycle-row" style="max-width:560px;margin:0 auto 40px;">
+        <div class="cycle-step"><span class="cnum">1</span><div><h4>Learn</h4><p>The student is introduced to new French content during the lesson.</p></div></div>
+        <div class="cycle-arrow">↓</div>
+        <div class="cycle-step"><span class="cnum">2</span><div><h4>Play</h4><p>The student participates in games, activities, conversations, and interactive exercises.</p></div></div>
+        <div class="cycle-arrow">↓</div>
+        <div class="cycle-step"><span class="cnum">3</span><div><h4>Apply</h4><p>The student uses their new knowledge in meaningful situations.</p></div></div>
+        <div class="cycle-arrow">↓</div>
+        <div class="cycle-step"><span class="cnum">4</span><div><h4>Connect</h4><p>New knowledge is connected to concepts the student already understands.</p></div></div>
+        <div class="cycle-arrow">↓</div>
+        <div class="cycle-step"><span class="cnum">5</span><div><h4>Grow</h4><p>The student's learning plan is adjusted based on their progress.</p></div></div>
+      </div>
+      <div class="bubble" style="max-width:640px;margin:0 auto;">
+        <h3>Learning beyond the lesson</h3>
+        <p>Instead of traditional homework, students may receive personalized cue-card decks, review activities, games, and at-home learning resources — a light way to revisit concepts independently, so lesson time stays focused on understanding, applying, and communicating.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#f6d3de" opacity="0.35"></path></svg></div>
+
+  <!-- TUITION & PAYMENT -->
+  <section id="tuition">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Tuition &amp; payment</span>
+        <h2>Simple. Accessible. Personalized.</h2>
+        <p>$35/hour, with three session lengths to choose from. We generally recommend starting at 1–1.5 hours and adjusting from there based on the student's age, attention span, and needs.</p>
       </div>
 
       <div class="price-grid">
-        <div class="price-card">
-          <div class="len">1 hour</div>
-          <div class="amt">$35</div>
-          <p style="color:var(--ink-soft);font-size:0.9rem;margin-top:8px;">A focused session, great as a starting point.</p>
-        </div>
-        <div class="price-card popular">
-          <span class="badge">Most booked</span>
-          <div class="len">1.5 hours</div>
-          <div class="amt">$52.50</div>
-          <p style="color:var(--ink-soft);font-size:0.9rem;margin-top:8px;">Our clients' preferred length — room to play, talk, and practice.</p>
-        </div>
-        <div class="price-card">
-          <div class="len">2 hours</div>
-          <div class="amt">$70</div>
-          <p style="color:var(--ink-soft);font-size:0.9rem;margin-top:8px;">A longer session; not usually recommended to start with.</p>
+        <div class="price-card"><div class="len">1 hour</div><div class="amt">$35</div><p style="color:var(--ink-soft);font-size:0.9rem;margin-top:8px;">Focused lessons / younger learners.</p></div>
+        <div class="price-card popular"><span class="badge">Most popular</span><div class="len">1.5 hours</div><div class="amt">$52.50</div><p style="color:var(--ink-soft);font-size:0.9rem;margin-top:8px;">Our clients' preferred length.</p></div>
+        <div class="price-card"><div class="len">2 hours</div><div class="amt">$70</div><p style="color:var(--ink-soft);font-size:0.9rem;margin-top:8px;">Students comfortable maintaining focus.</p></div>
+      </div>
+
+      <div class="trial-banner">
+        <span class="icon" aria-hidden="true">🌸</span>
+        <div>
+          <h3>Your first session is free</h3>
+          <p>Every new student begins with a complimentary 20–30 minute introductory session — a chance to meet the student, understand their current French level, discuss goals with parents, and see if Petit Parleur is the right fit. Complete beginner? No French experience? No problem.</p>
         </div>
       </div>
 
-      <h3 style="text-align:center;margin-bottom:24px;">How payment works</h3>
+      <h3 style="text-align:center;margin:36px 0 24px;">How payment works</h3>
       <div class="payment-steps">
-        <div class="pstep">
-          <div class="n">1</div>
-          <h4>Book your slot</h4>
-          <p>Choose a time on the booking page and confirm with your email.</p>
-        </div>
-        <div class="pstep">
-          <div class="n">2</div>
-          <h4>Get your invoice</h4>
-          <p>You'll receive a booking confirmation and a separate invoice email with the amount due and the e-transfer address.</p>
-        </div>
-        <div class="pstep">
-          <div class="n">3</div>
-          <h4>Pay by e-transfer</h4>
-          <p>Payment must be sent before the session begins — e.g. a Monday 1pm class is paid before Monday 1pm.</p>
-        </div>
+        <div class="pstep"><div class="n">1</div><h4>Request a slot</h4><p>Submit a booking request from the calendar — this holds the slot while Mme Sarah reviews it.</p></div>
+        <div class="pstep"><div class="n">2</div><h4>Get payment instructions</h4><p>Once accepted, you'll receive booking date, time, duration, tuition, e-transfer address, deadline, and a booking reference.</p></div>
+        <div class="pstep"><div class="n">3</div><h4>Pay to confirm</h4><p>Payment secures the reservation. Once received, you'll get a final confirmation email.</p></div>
       </div>
     </div>
   </section>
 
-  <div class="scallop" aria-hidden="true">
-    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#fbe6a2" opacity="0.45"></path></svg>
-  </div>
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
 
   <!-- BOOKING -->
   <section id="booking" style="background:linear-gradient(180deg,rgba(251,230,162,0.25),transparent 50%)">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Reserve a spot</span>
-        <h2>Book a session</h2>
-        <p>Available times are shown in pink. Pick a date, a duration, and a slot, then confirm with your email — a confirmation and invoice will follow. You can book more than one slot; each gets its own confirmation.</p>
+        <span class="eyebrow">Book your french session</span>
+        <h2>Select your session</h2>
+        <p>Pick a date from the monthly calendar, choose a duration, then tell us about your learner. Submitting sends a <strong>request</strong> — Mme Sarah reviews it and confirms by email before payment is needed.</p>
+      </div>
+
+      <div class="demo-note">
+        <span class="ico">ℹ️</span>
+        <span>This is a working demo of the booking experience. Requests here are simulated in your browser — in production, requests go to a real approval workflow and Google Calendar sync as described in the PRD. No real request is sent to Mme Sarah from this page.</span>
       </div>
 
       <div class="booking-panel">
         <div class="booking-steprow" aria-hidden="true">
           <span class="step active" id="stepLabel1">1. Pick a date</span>
-          <span class="step" id="stepLabel2">2. Pick a duration</span>
-          <span class="step" id="stepLabel3">3. Pick a time</span>
-          <span class="step" id="stepLabel4">4. Confirm</span>
+          <span class="step" id="stepLabel2">2. Duration &amp; time</span>
+          <span class="step" id="stepLabel3">3. Your info</span>
+          <span class="step" id="stepLabel4">4. Review &amp; submit</span>
         </div>
 
         <div>
-          <span class="field-label" id="dateLabel">Choose a date</span>
-          <div class="date-scroller" id="dateScroller" role="listbox" aria-labelledby="dateLabel"></div>
+          <div class="cal-head">
+            <button type="button" id="calPrev" aria-label="Previous month">‹</button>
+            <span class="month-label" id="calMonthLabel">August 2026</span>
+            <button type="button" id="calNext" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-legend">
+            <span><span class="dot" style="background:#3f8f5f"></span>Available</span>
+            <span><span class="dot" style="background:#ba7517"></span>Pending</span>
+            <span><span class="dot" style="background:#d4577a"></span>Confirmed / unavailable</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
         </div>
 
         <div>
@@ -238,34 +355,40 @@
           <div class="row"><span>Date</span><span id="sumDate">—</span></div>
           <div class="row"><span>Time</span><span id="sumTime">—</span></div>
           <div class="row"><span>Duration</span><span id="sumDuration">—</span></div>
-          <div class="row total"><span>Total due</span><span id="sumTotal">—</span></div>
+          <div class="row total"><span>Tuition</span><span id="sumTotal">—</span></div>
         </div>
 
         <form id="bookingForm" novalidate>
+          <h3 style="font-size:1.05rem;">Tell us about your learner</h3>
           <div class="form-grid">
-            <div class="form-row">
-              <label for="parentEmail">Your email</label>
-              <input type="email" id="parentEmail" name="parentEmail" placeholder="parent@email.com" required>
-            </div>
-            <div class="form-row">
-              <label for="childName">Child's first name (optional)</label>
-              <input type="text" id="childName" name="childName" placeholder="Amélie">
-            </div>
+            <div class="form-row"><label for="studentFirst">Student's first name</label><input type="text" id="studentFirst" required placeholder="Amélie"></div>
+            <div class="form-row"><label for="studentAge">Student's age</label><input type="text" id="studentAge" placeholder="e.g. 7"></div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block" id="confirmBtn" style="margin-top:16px;" disabled>Select a date and time to continue</button>
+          <div class="form-grid">
+            <div class="form-row"><label for="studentGrade">Grade (optional)</label><input type="text" id="studentGrade" placeholder="e.g. Grade 2"></div>
+            <div class="form-row"><label for="studentLevel">Current French level</label><input type="text" id="studentLevel" placeholder="e.g. complete beginner"></div>
+          </div>
+          <div class="form-row"><label for="focusArea">What would you like to focus on? (optional)</label><input type="text" id="focusArea" placeholder="e.g. speaking confidence"></div>
+
+          <h3 style="font-size:1.05rem;margin-top:20px;">Parent / guardian information</h3>
+          <div class="form-grid">
+            <div class="form-row"><label for="parentName">Your name</label><input type="text" id="parentName" required placeholder="Jane Kam"></div>
+            <div class="form-row"><label for="parentEmail">Your email</label><input type="email" id="parentEmail" required placeholder="parent@email.com"></div>
+          </div>
+          <div class="form-row"><label for="referral">Referred by another Petit Parleur family? (optional)</label><input type="text" id="referral" placeholder="First and last name"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="confirmBtn" style="margin-top:18px;" disabled>Select a date and time to continue</button>
         </form>
 
         <div class="my-bookings" id="myBookings" hidden>
-          <h3 style="font-size:1rem;">Your bookings this visit</h3>
+          <h3 style="font-size:1rem;">Your requests this visit</h3>
           <div id="myBookingsList"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="scallop" aria-hidden="true">
-    <svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg>
-  </div>
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
 
   <!-- INQUIRE -->
   <section id="inquire">
@@ -273,29 +396,109 @@
       <div class="section-head">
         <span class="eyebrow">Still deciding?</span>
         <h2>Inquire further</h2>
-        <p>Have a question that doesn't fit a straightforward booking — scheduling, group lessons, or anything else? Send a note and I'll reply by email.</p>
+        <p>Have a question that doesn't fit a straightforward booking? Send a note and I'll reply by email.</p>
       </div>
       <form class="inquire-panel" id="inquireForm" novalidate>
         <div class="form-grid">
-          <div class="form-row">
-            <label for="inqName">Your name</label>
-            <input type="text" id="inqName" name="inqName" required>
-          </div>
-          <div class="form-row">
-            <label for="inqEmail">Your email</label>
-            <input type="email" id="inqEmail" name="inqEmail" required>
-          </div>
+          <div class="form-row"><label for="inqName">Your name</label><input type="text" id="inqName" required></div>
+          <div class="form-row"><label for="inqEmail">Your email</label><input type="email" id="inqEmail" required></div>
         </div>
-        <div class="form-row">
-          <label for="inqAge">Child's age (optional)</label>
-          <input type="text" id="inqAge" name="inqAge" placeholder="e.g. 7 years old">
-        </div>
-        <div class="form-row">
-          <label for="inqMessage">Message</label>
-          <textarea id="inqMessage" name="inqMessage" rows="4" required placeholder="Tell me a bit about what you're looking for..."></textarea>
-        </div>
+        <div class="form-row"><label for="inqAge">Child's age / French level (optional)</label><input type="text" id="inqAge" placeholder="e.g. 7 years old, complete beginner"></div>
+        <div class="form-row"><label for="inqMessage">Message</label><textarea id="inqMessage" rows="4" required placeholder="Tell me a bit about what you're looking for..."></textarea></div>
         <button type="submit" class="btn btn-primary btn-block">Send inquiry</button>
       </form>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#cae6f6" opacity="0.35"></path></svg></div>
+
+  <!-- Q&A -->
+  <section id="qa">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Q&amp;A</h2>
+        <p>Quick answers to the questions we hear most. Don't see yours? <a href="#inquire">Send an inquiry</a> and Mme Sarah will get back to you directly.</p>
+      </div>
+      <div style="max-width:680px;margin:0 auto;">
+        <details class="faq-item" open>
+          <summary>How do I book a session? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Booking</div>Pick a date and time on the Book a Session calendar and submit your info — that sends a request to Mme Sarah, who confirms by email before any payment is needed.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I change my booking? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Booking</div>Yes — reach out through the Inquire page or reply to your booking email and Mme Sarah will help you reschedule.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How far in advance can I book? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Booking</div>The calendar shows availability roughly a month at a time — check the Book a Session page for the current window.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How much are lessons? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Tuition &amp; payment</div>$35/hour, with 1, 1.5, and 2-hour session options. See the Tuition &amp; Payment page for the full breakdown.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I pay, and what methods do you accept? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Tuition &amp; payment</div>Payment is by e-transfer only, sent after Mme Sarah accepts your booking request and before the session begins.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What is Montessori-inspired learning? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Teaching approach</div>It means lessons favour independence, curiosity, choice, and each learner's own pace over a fixed, one-size-fits-all curriculum.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What ages do you teach? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Teaching approach</div>Lessons are personalized by age and level — from complete beginners to more advanced young learners.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How can I contact Mme Sarah? <span class="chev">⌄</span></summary>
+          <div class="faq-body"><div class="faq-topic">Contact</div>Use the Inquire page, or reply directly to any booking email you've received.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#fbe6a2" opacity="0.35"></path></svg></div>
+
+  <!-- NEW HERE -->
+  <section id="new-here">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">🌷 New here?</span>
+        <h2>Let's learn together</h2>
+        <p>Never used Petit Parleur before? We've got a little welcome gift for you.</p>
+      </div>
+      <div class="referral-grid">
+        <div class="referral-card gift">
+          <h3>A little welcome gift</h3>
+          <div class="amt">$5 off</div>
+          <p>New clients get $5 off their first <em>paid</em> session — applied right after your complimentary introductory session.</p>
+        </div>
+        <div class="referral-card friend">
+          <h3>Refer a friend</h3>
+          <div class="amt">$5 off</div>
+          <p>The student who referred you gets $5 off their next session too. Just add their first and last name in your booking notes — Mme Sarah reviews and approves referral discounts manually.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a href="#booking" class="btn btn-primary">Book your free intro session</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 0 Q10 20 20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 T180 0 T200 0 T220 0 T240 0 T260 0 T280 0 T300 0 T320 0 T340 0 T360 0 T380 0 T400 0 V20 H0 Z" fill="#ffffff"></path></svg></div>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">⭐ Reviews</span>
+        <h2>What our families say</h2>
+      </div>
+      <div class="coming-soon-card">
+        <div class="star-row">★★★★★</div>
+        <h3>Coming soon</h3>
+        <p>We're just getting started — check back once more families have shared their experience with Petit Parleur.</p>
+      </div>
     </div>
   </section>
 
@@ -310,10 +513,11 @@
     <div>
       <h4>Explore</h4>
       <ul class="foot-links">
-        <li><a href="#program">The program</a></li>
-        <li><a href="#about">About me</a></li>
-        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about-program">About the program</a></li>
+        <li><a href="#meet-sarah">Meet Mme Sarah</a></li>
+        <li><a href="#tuition">Tuition &amp; payment</a></li>
         <li><a href="#booking">Book a session</a></li>
+        <li><a href="#qa">Q&amp;A</a></li>
       </ul>
     </div>
     <div>
@@ -330,28 +534,27 @@
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    <h3 id="modalTitle">🎉 Your session is booked!</h3>
-    <p id="modalIntro">Here's a preview of what's on its way to your inbox.</p>
+    <h3 id="modalTitle">🌸 Request received!</h3>
+    <span class="status-pill pending" style="display:inline-block;margin-bottom:14px;">Pending review</span>
+    <p id="modalIntro">Your slot is now held while Mme Sarah reviews your request. Here's a preview of what happens next.</p>
 
     <div class="email-preview">
-      <div class="subject">Petit Parleur — booking confirmed</div>
+      <div class="subject">Petit Parleur — booking request received</div>
       <div class="meta">To: <span id="modalEmail1"></span></div>
       <div class="body">
-        <p>Bonjour! Your French session is confirmed for <strong><span id="modalWhen"></span></strong> (<span id="modalDuration"></span>).</p>
-        <p>A Google Calendar link for this session will be emailed to you separately.</p>
+        <p>Bonjour! We've received your request for <strong><span id="modalWhen"></span></strong> (<span id="modalDuration"></span>). Mme Sarah will review it and confirm by email shortly.</p>
       </div>
     </div>
 
     <div class="email-preview">
-      <div class="subject">Petit Parleur — invoice for your upcoming session</div>
+      <div class="subject">Petit Parleur — next steps once accepted</div>
       <div class="meta">To: <span id="modalEmail2"></span></div>
       <div class="body">
-        <p>Amount due: <strong><span id="modalAmount"></span></strong></p>
-        <p>Please e-transfer to <strong>hello@petitparleur.com</strong> before your session begins.</p>
+        <p>If accepted, you'll receive payment instructions for <strong><span id="modalAmount"></span></strong>, due before your session begins, plus a booking reference and Google Calendar link.</p>
       </div>
     </div>
 
-    <p style="font-size:0.82rem;color:var(--ink-soft);margin-top:16px;">Demo note: this preview shows what the real email will contain. Connecting an email service so these send automatically is a quick backend step — see the PRD.</p>
+    <p style="font-size:0.82rem;color:var(--ink-soft);margin-top:16px;">Demo note: this is a simulated preview. In production, this request goes to Mme Sarah's real approval queue and Google Calendar as described in the PRD — see Sections 9 &amp; 12.</p>
     <button class="btn btn-primary btn-block" id="modalOk" style="margin-top:8px;">Got it</button>
   </div>
 </div>
