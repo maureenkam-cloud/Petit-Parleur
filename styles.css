@@ -17,7 +17,7 @@
   --radius-md: 16px;
   --radius-sm: 10px;
   --shadow: 0 10px 30px rgba(122, 47, 71, 0.08);
-  --font-display: "Baloo 2", "Segoe UI", sans-serif;
+  --font-display: "Karla", "Segoe UI", sans-serif;
   --font-body: "Karla", "Segoe UI", sans-serif;
   --font-script: "Caveat", cursive;
 }
@@ -538,3 +538,157 @@ section { padding: 88px 0; position: relative; }
 .status-pill { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
 .status-pill.pending { background: var(--butter); color: var(--butter-deep); }
 .status-pill.confirmed { background: var(--blue); color: var(--blue-ink); }
+
+/* ---------- Pinterest-inspired playful accents ---------- */
+
+/* Confetti dot backdrop */
+.confetti-bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(circle, var(--pink-deep) 3px, transparent 3.5px),
+    radial-gradient(circle, var(--blue-deep) 3px, transparent 3.5px),
+    radial-gradient(circle, var(--butter-deep) 3px, transparent 3.5px);
+  background-size: 140px 140px, 180px 180px, 160px 160px;
+  background-position: 10px 20px, 90px 120px, 50px 200px;
+  opacity: 0.16;
+}
+
+/* Sticker badge: chunky border, slight rotate, little shadow */
+.sticker {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 2px solid var(--ink);
+  border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.85rem;
+  box-shadow: 3px 3px 0 var(--pink-deep);
+  transform: rotate(-2deg);
+}
+.sticker.tilt-r { transform: rotate(2deg); }
+.sticker.c-blue { box-shadow: 3px 3px 0 var(--blue-deep); }
+.sticker.c-butter { box-shadow: 3px 3px 0 var(--butter-deep); }
+
+/* Doodle accents (inline SVGs positioned by callers) */
+.doodle { position: absolute; pointer-events: none; z-index: 1; opacity: 0.9; }
+.doodle svg { display: block; }
+
+/* Squiggly hand-drawn underline under key words */
+.squiggle-underline { position: relative; display: inline-block; }
+.squiggle-underline svg { position: absolute; left: 0; bottom: -6px; width: 100%; height: 8px; }
+
+/* Polaroid-style photo frame */
+.polaroid {
+  background: #fff; padding: 14px 14px 34px; border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(58,51,47,0.18);
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+.polaroid .polaroid-inner {
+  width: 100%; aspect-ratio: 1/1; border-radius: 2px; overflow: hidden;
+  background: linear-gradient(160deg, var(--pink) 0%, var(--butter) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-script); font-size: 2.6rem; color: var(--pink-ink);
+}
+.polaroid .caption {
+  display: block; text-align: center; font-family: var(--font-script); font-size: 1.1rem;
+  color: var(--ink-soft); margin-top: 8px;
+}
+
+/* Washi tape strip */
+.washi {
+  position: absolute; width: 70px; height: 22px; opacity: 0.85;
+  background: repeating-linear-gradient(45deg, var(--pink) 0 8px, var(--butter) 8px 16px);
+  box-shadow: 0 2px 4px rgba(58,51,47,0.15);
+}
+
+/* Gingham checkerboard divider strip */
+.gingham-strip {
+  height: 18px; width: 100%;
+  background-image: repeating-conic-gradient(var(--blue) 0% 25%, transparent 0% 50%);
+  background-size: 18px 18px;
+  opacity: 0.5;
+}
+
+/* Playful rotated card variant */
+.tilt-card { transform: rotate(-1.5deg); transition: transform 0.2s ease; }
+.tilt-card:nth-child(even) { transform: rotate(1.5deg); }
+.tilt-card:hover { transform: rotate(0deg) scale(1.02); }
+
+/* Chunky sticker-style buttons */
+.btn-sticker {
+  border: 2.5px solid var(--ink) !important;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.btn-sticker:hover { box-shadow: 2px 2px 0 var(--ink); transform: translate(2px, 2px); }
+
+/* ---------- Clean, rhode-inspired restyle ---------- */
+/* Calm, minimal, generous whitespace, soft full-bleed color, no clutter */
+
+body { letter-spacing: 0.005em; }
+
+.logo {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+.logo-mark { background: var(--pink); }
+
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
+.eyebrow {
+  font-family: var(--font-body); font-size: 0.78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft);
+}
+
+/* Flat, quiet buttons */
+.btn { box-shadow: none !important; font-weight: 600; letter-spacing: 0.01em; }
+.btn:hover { transform: none; opacity: 0.88; }
+.btn-primary { background: var(--pink-deep); }
+.btn-secondary { border: 1px solid var(--line); background: transparent; }
+.sticker, .btn-sticker { box-shadow: none !important; border: 1px solid var(--line) !important; transform: none !important; }
+
+/* Nav: quiet, uppercase, tracked */
+.nav-toggle { text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; font-weight: 700; }
+.drawer nav a { text-transform: uppercase; font-size: 0.82rem; letter-spacing: 0.06em; font-weight: 700; }
+.drawer nav .sub-list a { text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
+.drawer nav a:hover, .drawer nav a.active { background: var(--cream); color: var(--pink-deep); }
+.drawer details summary { text-transform: uppercase; font-size: 0.82rem; letter-spacing: 0.06em; }
+.drawer details summary:hover { background: var(--cream); color: var(--pink-deep); }
+
+/* Kill the busy decorations from the earlier pass */
+.confetti-bg, .doodle, .washi, .gingham-strip { display: none; }
+.hero-blob { opacity: 0.5; }
+.tilt-card, .polaroid { transform: none; box-shadow: none; }
+.tilt-card:hover { transform: none; }
+.polaroid { padding: 0; background: none; }
+.polaroid .polaroid-inner { border-radius: 50%; }
+.polaroid .caption { display: none; }
+
+/* Full-bleed soft color panel, rhode-style section blocks */
+.panel { width: 100%; padding: 110px 0; }
+.panel-pink { background: var(--pink); }
+.panel-blue { background: var(--blue); }
+.panel-butter { background: var(--butter); }
+.panel .section-head { max-width: 720px; }
+.panel h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+/* Quiet, image-led feature tiles (rhode product-tile pattern) */
+.tile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.tile { text-align: center; }
+.tile-media {
+  aspect-ratio: 1/1; border-radius: 50%; margin: 0 auto 22px; max-width: 220px;
+  display: flex; align-items: center; justify-content: center; font-size: 2.4rem;
+}
+.tile h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.tile p { font-size: 0.9rem; color: var(--ink-soft); max-width: 30ch; margin: 0 auto; }
+@media (max-width: 860px) { .tile-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Quiet tags */
+.tag-quiet {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-soft); padding: 6px 0; margin-right: 22px; display: inline-block;
+}
+
+/* Mobile nav bar fix: prevent wordmark wrap, keep bar tidy */
+@media (max-width: 480px) {
+  .site-header .logo { font-size: 1.05rem; }
+  .site-header .nav { flex-wrap: nowrap; gap: 8px; }
+  .nav-toggle span, .nav-toggle { white-space: nowrap; }
+  .nav-cta.btn { padding: 10px 16px; font-size: 0.85rem; white-space: nowrap; }
+}
